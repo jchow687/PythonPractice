@@ -16,3 +16,17 @@ def create_character(character_name, strength, intelligence, charisma):
         return 'All stats should be no less than 1'
     if strength > 4 or intelligence > 4 or charisma > 4: 
         return 'All stats should be no more than 4'
+    if strength + intelligence + charisma != 7:
+        return 'The character should start with 7 points'
+    strength = full_dot * strength + empty_dot * (10 - strength)
+    intelligence = full_dot * intelligence + empty_dot * (10 - intelligence)
+    charisma = full_dot * charisma + empty_dot * (10 - charisma)
+
+    return f'{character_name}\nSTR {strength}\nINT {intelligence}\nCHA {charisma}'
+
+bruh = create_character('ren', 4, 2, 1)
+print(bruh)
+
+
+
+
